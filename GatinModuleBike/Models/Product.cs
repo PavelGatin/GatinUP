@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.Identity.Client.Extensions.Msal;
+using System.Linq;
+
 
 namespace GatinModuleBike.Models;
 
@@ -38,9 +41,10 @@ public partial class Product
 
     public virtual Supplier? Supplier { get; set; }
 
-    public double? TotalStock => Price * Discount / 100;
+    //public double? TotalStock => Price * Discount / 100;
 
-    //public int TotalStock => Storages?.Sum(s => s.Count ?? 0) ?? 0;
+    [NotMapped]
+    public int TotalStock => ProductSizes?.Sum(s => s.Count ?? 0) ?? 0;
 
     public double CurrentDiscount
     {
