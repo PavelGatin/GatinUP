@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace GatinModuleBike.Models;
 
-public partial class PickupPoint
+public partial class DeliveryPoint
 {
     public int Id { get; set; }
 
