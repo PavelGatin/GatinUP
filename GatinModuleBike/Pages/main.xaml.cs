@@ -61,10 +61,9 @@ namespace _323gatinModuleBike.Pages
 
             _allProducts = db.Products
                     .Include(p => p.Category)
-                    .Include(p => p.Manufacter)
+                    .Include(p => p.Manufacturer)
                     .Include(p => p.Supplier)
-                    .Include(p => p.Storages)
-                    .Include(p => p.Discounts)
+                    .Include(p => p.ProductSizes)
                     .ToList();
 
             ProductsGrid.ItemsSource = _allProducts;
@@ -79,7 +78,6 @@ namespace _323gatinModuleBike.Pages
             {
                 filtered = filtered.Where(p =>
                     (p.Name != null && p.Name.ToLower().Contains(searchText)) ||
-                    (p.Артикул != null && p.Артикул.ToLower().Contains(searchText)) ||
                     (p.Description != null && p.Description.ToLower().Contains(searchText)));
             }
 
@@ -129,23 +127,21 @@ namespace _323gatinModuleBike.Pages
                 db.Products.Update(addProductWindow.CurrentProduct);
                 db.SaveChanges();
                 var productsList = db.Products
-                .Include(p => p.Supplier)
-                .Include(p => p.Manufacter)
-                .Include(p => p.Category)
-                .Include(p => p.Storages)
-                .Include(p => p.Discounts)
-                .ToList();
+                    .Include(p => p.Category)
+                    .Include(p => p.Manufacturer)
+                    .Include(p => p.Supplier)
+                    .Include(p => p.ProductSizes)
+                    .ToList();
                 ProductsGrid.ItemsSource = productsList;
             }
             else
             {
                 var productsList = db.Products
-                .Include(p => p.Supplier)
-                .Include(p => p.Manufacter)
-                .Include(p => p.Category)
-                .Include(p => p.Storages)
-                .Include(p => p.Discounts)
-                .ToList();
+                    .Include(p => p.Category)
+                    .Include(p => p.Manufacturer)
+                    .Include(p => p.Supplier)
+                    .Include(p => p.ProductSizes)
+                    .ToList();
                 ProductsGrid.ItemsSource = productsList;
             }
         }
@@ -159,12 +155,11 @@ namespace _323gatinModuleBike.Pages
                 db.Products.Add(addProductWindow.CurrentProduct);
                 db.SaveChanges();
                 var productsList = db.Products
-                .Include(p => p.Supplier)
-                .Include(p => p.Manufacter)
-                .Include(p => p.Category)
-                .Include(p => p.Storages)
-                .Include(p => p.Discounts)
-                .ToList();
+                    .Include(p => p.Category)
+                    .Include(p => p.Manufacturer)
+                    .Include(p => p.Supplier)
+                    .Include(p => p.ProductSizes)
+                    .ToList();
                 ProductsGrid.ItemsSource = productsList;
             }
         }
@@ -182,26 +177,25 @@ namespace _323gatinModuleBike.Pages
             {
                 filtered = filtered.Where(p =>
                     (p.Name != null && p.Name.ToLower().Contains(searchText)) ||
-                    (p.Артикул != null && p.Артикул.ToLower().Contains(searchText)) ||
                     (p.Description != null && p.Description.ToLower().Contains(searchText)) ||
                     (p.Category != null && p.Category.Name.ToLower().Contains(searchText)) ||
-                    (p.Manufacter != null && p.Manufacter.Name.ToLower().Contains(searchText)) ||
+                    (p.Manufacturer != null && p.Manufacturer.Name.ToLower().Contains(searchText)) ||
                     (p.Supplier != null && p.Supplier.Name.ToLower().Contains(searchText)));
             }
 
             switch (DiscountBox.SelectedIndex)
             {
                 case 1:
-                    filtered = filtered.Where(p => !p.Discounts.Any() || p.Discounts.Any(d => (d.Discount1 ?? 0) == 0));
+                    filtered = filtered.Where(p => p.Discount == 0);
                     break;
                 case 2:
-                    filtered = filtered.Where(p => p.Discounts.Any(d => d.Discount1 >= 0 && d.Discount1 <= 11));
+                    filtered = filtered.Where(p => p.Discount >= 0 && p.Discount <= 11);
                     break;
                 case 3:
-                    filtered = filtered.Where(p => p.Discounts.Any(d => d.Discount1 >= 12 && d.Discount1 <= 18));
+                    filtered = filtered.Where(p => p.Discount >= 12 && p.Discount <= 18);
                     break;
                 case 4:
-                    filtered = filtered.Where(p => p.Discounts.Any(d => d.Discount1 >= 19));
+                    filtered = filtered.Where(p => p.Discount >= 19);
                     break;
             }
 
@@ -220,10 +214,10 @@ namespace _323gatinModuleBike.Pages
                     filtered = filtered.OrderByDescending(p => p.TotalStock);
                     break;
                 case 5:
-                    filtered = filtered.OrderBy(p => p.Discounts.FirstOrDefault()?.Discount1 ?? 0);
+                    filtered = filtered.OrderBy(p => p.Discount ?? 0);
                     break;
                 case 6:
-                    filtered = filtered.OrderByDescending(p => p.Discounts.FirstOrDefault()?.Discount1 ?? 0);
+                    filtered = filtered.OrderByDescending(p => p.Discount ?? 0);
                     break;
             }
 

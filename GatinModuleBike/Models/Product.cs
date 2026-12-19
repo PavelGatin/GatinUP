@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.Identity.Client.Extensions.Msal;
 
 namespace GatinModuleBike.Models;
 
@@ -36,4 +37,41 @@ public partial class Product
     public virtual ICollection<Purchase> Purchases { get; set; } = new List<Purchase>();
 
     public virtual Supplier? Supplier { get; set; }
+
+    public double? TotalStock => Price * Discount / 100;
+
+    //public int TotalStock => Storages?.Sum(s => s.Count ?? 0) ?? 0;
+
+    public double CurrentDiscount
+    {
+        get
+        {
+            if (Discount == null)
+                return 0;
+
+            return Discount ?? 0;
+        }
+    }
+    public bool IsBigDiscount => CurrentDiscount > 15;
+    public bool IsNull => TotalStock <= 0;
+    public string PhotoPath => string.IsNullOrWhiteSpace(Photo)
+    ? "/Pictures/picture.png"
+    : $"/Pictures/{Photo}";
+
+
+    public bool HasDiscount => CurrentDiscount > 0;
+
+    public double FinalPrice
+    {
+        get
+        {
+            double basePrice = Price ?? 0;
+            if (CurrentDiscount > 0)
+            {
+                return basePrice * (1 - CurrentDiscount / 100.0);
+            }
+            return basePrice;
+        }
+    }
 }
+

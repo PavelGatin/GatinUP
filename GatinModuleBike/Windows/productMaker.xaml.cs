@@ -66,7 +66,7 @@ namespace GatinModuleBike.Windows
                 if (File.Exists(fullPath))
                 {
                     ProductImage.Source = new BitmapImage(new Uri(fullPath));
-                    PhotoNameText.Text = string.IsNullOrWhiteSpace(CurrentProduct.PhotoLink) ? "Стандартное фото" : CurrentProduct.PhotoLink;
+                    PhotoNameText.Text = string.IsNullOrWhiteSpace(CurrentProduct.Photo) ? "Стандартное фото" : CurrentProduct.Photo;
                 }
             }
             catch
@@ -136,10 +136,9 @@ namespace GatinModuleBike.Windows
                 string destPath = System.IO.Path.Combine(picturesDir, fileName);
 
                 File.Copy(_selectedSourceImagePath, destPath, overwrite: true);
-                CurrentProduct.PhotoLink = fileName;
+                CurrentProduct.Photo = fileName;
             }
 
-            CurrentProduct.Артикул = "БЕЗЫМЯННЫЙ";
             CurrentProduct.Name = NameBox.Text;
             CurrentProduct.Description = DescriptionBox.Text;
             CurrentProduct.Unit = UnitBox.Text;
@@ -154,14 +153,14 @@ namespace GatinModuleBike.Windows
                 CurrentProduct.Supplier = sup;
                 CurrentProduct.CategoryId = cat.Id;
                 CurrentProduct.Category = cat;
-                CurrentProduct.ManufacterId = manu.Id;
-                CurrentProduct.Manufacter = manu;
+                CurrentProduct.ManufacturerId = manu.Id;
+                CurrentProduct.Manufacturer = manu;
             }
             else
             {
                 CurrentProduct.SupplierId = sup.Id;
                 CurrentProduct.CategoryId = cat.Id;
-                CurrentProduct.ManufacterId = manu.Id;
+                CurrentProduct.ManufacturerId = manu.Id;
             }
 
             DialogResult = true;

@@ -49,7 +49,7 @@ namespace GatinModuleBike.Windows
             DataContext = CurrentOrder;
             db = new _323gatinUp02moduleBikeContext();
             StatusCombo.ItemsSource = db.StatusOrders.ToList();
-            PickupPointCombo.ItemsSource = db.PickupPoints.ToList();
+            PickupPointCombo.ItemsSource = db.DeliveryPoints.ToList();
             UserCombo.ItemsSource = db.Users.ToList();
         }
 
@@ -67,7 +67,7 @@ namespace GatinModuleBike.Windows
                 return;
             }
 
-            if (CurrentOrder.PickupPointId == null)
+            if (CurrentOrder.DeliveryPointId == null)
             {
                 MessageBox.Show("Выберите пункт выдачи.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
@@ -88,9 +88,9 @@ namespace GatinModuleBike.Windows
                 StatusOrder statOrd = (StatusOrder)StatusCombo.SelectedItem;
                 CurrentOrder.StatusId = statOrd.Id;
                 CurrentOrder.Status = statOrd;
-                PickupPoint pickupPoint = (PickupPoint)PickupPointCombo.SelectedItem;
-                CurrentOrder.PickupPointId = pickupPoint.Id;
-                CurrentOrder.PickupPoint = pickupPoint;
+                DeliveryPoint pickupPoint = (DeliveryPoint)PickupPointCombo.SelectedItem;
+                CurrentOrder.DeliveryPointId = pickupPoint.Id;
+                CurrentOrder.DeliveryPoint = pickupPoint;
                 User user = (User)UserCombo.SelectedItem;
                 CurrentOrder.UserId = user.Id;
                 CurrentOrder.User = user;
@@ -102,8 +102,8 @@ namespace GatinModuleBike.Windows
                 CurrentOrder.DeliveryDate = DeliveryDatePicker.SelectedDate;
                 StatusOrder statOrd = (StatusOrder)StatusCombo.SelectedItem;
                 CurrentOrder.StatusId = statOrd.Id;
-                PickupPoint pickupPoint = (PickupPoint)PickupPointCombo.SelectedItem;
-                CurrentOrder.PickupPointId = pickupPoint.Id;
+                DeliveryPoint pickupPoint = (DeliveryPoint)PickupPointCombo.SelectedItem;
+                CurrentOrder.DeliveryPointId = pickupPoint.Id;
                 User user = (User)UserCombo.SelectedItem;
                 CurrentOrder.UserId = user.Id;
                 CurrentOrder.PickupCode = Convert.ToDouble(PickupCodeBox.Text);

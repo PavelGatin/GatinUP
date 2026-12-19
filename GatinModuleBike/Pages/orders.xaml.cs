@@ -34,7 +34,7 @@ namespace GatinModuleBike.Pages
 
             var ordersList = db.Orders
                 .Include(p => p.User)
-                .Include(p => p.PickupPoint)
+                .Include(p => p.DeliveryPoint)
                 .Include(o => o.Status)
                 .ToList();
             OrdersGrid.ItemsSource = ordersList;
@@ -71,7 +71,7 @@ namespace GatinModuleBike.Pages
 
                 var ordersList = db.Orders
                 .Include(p => p.User)
-                .Include(p => p.PickupPoint)
+                .Include(p => p.DeliveryPoint)
                 .Include(o => o.Status)
                 .ToList();
                 OrdersGrid.ItemsSource = ordersList;
@@ -96,7 +96,7 @@ namespace GatinModuleBike.Pages
                     db.SaveChanges();
                     var ordersList = db.Orders
                     .Include(p => p.User)
-                    .Include(p => p.PickupPoint)
+                    .Include(p => p.DeliveryPoint)
                     .Include(o => o.Status)
                     .ToList();
                     OrdersGrid.ItemsSource = ordersList;
@@ -105,7 +105,7 @@ namespace GatinModuleBike.Pages
                 {
                     var ordersList = db.Orders
                     .Include(p => p.User)
-                    .Include(p => p.PickupPoint)
+                    .Include(p => p.DeliveryPoint)
                     .Include(o => o.Status)
                     .ToList();
                     OrdersGrid.ItemsSource = ordersList;

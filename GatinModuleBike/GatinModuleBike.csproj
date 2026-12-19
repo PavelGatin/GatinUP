@@ -53,15 +53,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Pictures\1.JPG" />
     <Resource Include="Pictures\10.JPG" />
-    <Resource Include="Pictures\2.JPG" />
-    <Resource Include="Pictures\3.JPG" />
-    <Resource Include="Pictures\4.JPG" />
-    <Resource Include="Pictures\5.JPG" />
-    <Resource Include="Pictures\6.JPG" />
-    <Resource Include="Pictures\7.JPG" />
-    <Resource Include="Pictures\8.JPG" />
     <Resource Include="Pictures\9.JPG" />
     <Resource Include="Pictures\icon.ico" />
     <Resource Include="Pictures\icon.jpg" />
